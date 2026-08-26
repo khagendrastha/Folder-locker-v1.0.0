@@ -1,0 +1,82 @@
+[2026-08-23 16:58:57.184] [INFO ] Logger initialized (minLevel=DEBUG, file=folderlocker_tests.log)
+FolderLocker test suite
+========================================================
+--- Crypto module tests ---
+AesGcm_KnownAnswer:
+  [PASS] encrypt returns CRYPTO_OK
+  [PASS] ciphertext matches known-answer vector
+  [PASS] tag matches known-answer vector
+  [PASS] decrypt returns CRYPTO_OK
+  [PASS] decrypted plaintext matches original
+AesGcm_TamperDetection:
+  [PASS] tampered tag is rejected with CRYPTO_ERR_AUTH_FAILED
+  [PASS] plaintext buffer is zeroed on auth failure, not left with partial output
+  [PASS] tampered ciphertext is rejected with CRYPTO_ERR_AUTH_FAILED
+  [PASS] mismatched AAD is rejected with CRYPTO_ERR_AUTH_FAILED
+AesGcm_EmptyPlaintext:
+  [PASS] encrypting zero-length plaintext returns CRYPTO_OK
+  [PASS] empty-plaintext tag matches known-answer vector
+  [PASS] decrypting zero-length ciphertext returns CRYPTO_OK
+Pbkdf2_KnownAnswer:
+  [PASS] PBKDF2 derivation returns CRYPTO_OK
+  [PASS] derived master key matches known-answer vector
+Hkdf_DomainSeparation:
+  [PASS] both subkey derivations return CRYPTO_OK
+  [PASS] 'verify' subkey matches known-answer vector
+  [PASS] 'payload' subkey matches known-answer vector
+  [PASS] different info strings produce different subkeys (domain separation holds)
+Rng_BasicSanity:
+  [PASS] Crypto_RandomBytes returns CRYPTO_OK
+  [PASS] two consecutive calls produce different output
+  [PASS] output is not all-zero
+SecureMem_Zero:
+  [PASS] buffer is fully zeroed after SecureMem_Zero
+
+--- Password module tests ---
+CheckPolicy_Length:
+  [PASS] password shorter than minimum is rejected
+  [PASS] test fixture is exactly the boundary length
+  [PASS] password at exactly the minimum length is accepted
+  [PASS] NULL password is rejected as an invalid argument
+CheckPolicy_CommonPasswordList:
+  [PASS] a known common password is rejected
+  [PASS] common-password check is case-insensitive
+  [PASS] a long, uncommon passphrase is accepted
+Verifier_CreateAndCheck:
+  [PASS] creating a verifier for a valid password succeeds
+  [PASS] checking the correct password against its own verifier succeeds
+  [PASS] checking a wrong (but similar) password is rejected
+  [PASS] checking a zero-length password is rejected as invalid, not mismatched
+Verifier_RejectsWeakPassword:
+  [PASS] creating a verifier for a too-short password is rejected
+  [PASS] on policy rejection, the output verifier struct is left completely untouched
+Verifier_FreshSaltEachTime:
+  [PASS] two verifiers created from the same password get different random salts
+  [PASS] ...and therefore different verify tags, even though the password is identical
+  [PASS] verifierA still validates the shared password correctly
+  [PASS] verifierB still validates the shared password correctly
+Verifier_ChangePassword:
+  [PASS] password change with the correct old password succeeds
+  [PASS] the new verifier validates the new password
+  [PASS] the new verifier rejects the old password
+  [PASS] the original verifier object is untouched and still validates the old password
+  [PASS] password change with the wrong old password is rejected
+  [PASS] on rejection, the output verifier struct is left completely untouched
+
+--- Filesystem module tests ---
+TraverseFolder_FindsAllFiles:
+  [PASS] traversal of the fixture directory succeeds
+  [PASS] top-level file is found with the correct size
+  [PASS] file one level deep is found with the correct relative path and size
+  [PASS] file two levels deep is found (recursion works beyond one level)
+TraverseFolder_ReportsEmptyDirectory:
+  [PASS] a genuinely empty subdirectory is reported as an empty-directory entry
+TraverseFolder_HandlesUnicodeFilenames:
+  [PASS] a filename containing a non-BMP Unicode character (surrogate pair) is handled correctly
+TraverseFolder_RejectsMissingRoot:
+  [PASS] traversing a nonexistent path returns FS_ERR_NOT_FOUND
+TraverseFolder_RejectsFileAsRoot:
+  [PASS] traversing a path that is a file, not a directory, is rejected
+TraverseFolder_EmptyRootReportsItself:
+  [PASS] traversing a wholly empty root succeeds
+  [P

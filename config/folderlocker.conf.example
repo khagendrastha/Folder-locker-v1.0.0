@@ -1,0 +1,6 @@
+# FolderLocker configuration
+
+pbkdf2_iterations=2000000
+chunk_size=8388608
+log_level=INFO
+format_version=1

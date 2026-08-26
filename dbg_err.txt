@@ -1,0 +1,15 @@
+[2026-08-23 17:09:25.769] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)
+[2026-08-23 17:09:25.830] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)
+[2026-08-23 17:09:25.861] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)
+[2026-08-23 17:09:39.653] [ERROR] FileSystem_ToExtendedLengthPath: UNC paths are not yet supported: \\server\share\file.txt
+[2026-08-23 17:09:39.906] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)
+Source folder does not exist: C:\FolderLocker_Missing_Source_987654
+Source path is not a directory: C:\Users\SUDARS~1\AppData\Local\Temp\FolderLockerValidationFile.txt
+Output path must use the .flkr extension.
+Source and output paths must not be empty.
+Source and output paths must be different.
+Output container must not be inside the source folder.
+Source folder already has the requested associated container; refusing duplicate lock.
+Container file does not exist: C:\FolderLocker_Missing_Container_987654.flkr
+Container path must use the .flkr extension.
+Destination already exists; refusing to overwrite it.

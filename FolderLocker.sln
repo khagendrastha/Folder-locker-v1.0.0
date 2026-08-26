@@ -1,0 +1,72 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLocker", "src\FolderLocker.vcxproj", "{811905BB-84D2-4A95-8176-19CECA81BA41}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerCrypto", "crypto\FolderLockerCrypto.vcxproj", "{3BA5ABC9-53BA-4431-A383-8C1F1327CD24}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerPassword", "password\FolderLockerPassword.vcxproj", "{5C2F89E8-05CD-4390-87CB-F01A045E799D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerFilesystem", "filesystem\FolderLockerFilesystem.vcxproj", "{D9C620A2-460A-43D3-A1DE-ABFE3FEEFEC4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerTests", "tests\FolderLockerTests.vcxproj", "{E02BF00A-3649-4F4B-B8C9-517894CD5BB8}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerContainer", "container\FolderLockerContainer.vcxproj", "{A4CF44D1-2A5E-4D22-9C6A-1F51EA9C96E0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerConfig", "config\FolderLockerConfig.vcxproj", "{B2F1D31D-45BB-4A68-9D25-8D9D4C1E37D0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerGui", "ui\FolderLockerGui.vcxproj", "{D56EFC13-25ED-4C54-B2BC-5E40D9F65F83}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FolderLockerKdfBench", "tools\FolderLockerKdfBench.vcxproj", "{7E4A9C52-3B1D-4F8A-9C6E-2D5A8B1F3E90}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{811905BB-84D2-4A95-8176-19CECA81BA41}.Debug|x64.ActiveCfg = Debug|x64
+		{811905BB-84D2-4A95-8176-19CECA81BA41}.Debug|x64.Build.0 = Debug|x64
+		{811905BB-84D2-4A95-8176-19CECA81BA41}.Release|x64.ActiveCfg = Release|x64
+		{811905BB-84D2-4A95-8176-19CECA81BA41}.Release|x64.Build.0 = Release|x64
+		{3BA5ABC9-53BA-4431-A383-8C1F1327CD24}.Debug|x64.ActiveCfg = Debug|x64
+		{3BA5ABC9-53BA-4431-A383-8C1F1327CD24}.Debug|x64.Build.0 = Debug|x64
+		{3BA5ABC9-53BA-4431-A383-8C1F1327CD24}.Release|x64.ActiveCfg = Release|x64
+		{3BA5ABC9-53BA-4431-A383-8C1F1327CD24}.Release|x64.Build.0 = Release|x64
+		{5C2F89E8-05CD-4390-87CB-F01A045E799D}.Debug|x64.ActiveCfg = Debug|x64
+		{5C2F89E8-05CD-4390-87CB-F01A045E799D}.Debug|x64.Build.0 = Debug|x64
+		{5C2F89E8-05CD-4390-87CB-F01A045E799D}.Release|x64.ActiveCfg = Release|x64
+		{5C2F89E8-05CD-4390-87CB-F01A045E799D}.Release|x64.Build.0 = Release|x64
+		{D9C620A2-460A-43D3-A1DE-ABFE3FEEFEC4}.Debug|x64.ActiveCfg = Debug|x64
+		{D9C620A2-460A-43D3-A1DE-ABFE3FEEFEC4}.Debug|x64.Build.0 = Debug|x64
+		{D9C620A2-460A-43D3-A1DE-ABFE3FEEFEC4}.Release|x64.ActiveCfg = Release|x64
+		{D9C620A2-460A-43D3-A1DE-ABFE3FEEFEC4}.Release|x64.Build.0 = Release|x64
+		{E02BF00A-3649-4F4B-B8C9-517894CD5BB8}.Debug|x64.ActiveCfg = Debug|x64
+		{E02BF00A-3649-4F4B-B8C9-517894CD5BB8}.Debug|x64.Build.0 = Debug|x64
+		{E02BF00A-3649-4F4B-B8C9-517894CD5BB8}.Release|x64.ActiveCfg = Release|x64
+		{E02BF00A-3649-4F4B-B8C9-517894CD5BB8}.Release|x64.Build.0 = Release|x64
+		{A4CF44D1-2A5E-4D22-9C6A-1F51EA9C96E0}.Debug|x64.ActiveCfg = Debug|x64
+		{A4CF44D1-2A5E-4D22-9C6A-1F51EA9C96E0}.Debug|x64.Build.0 = Debug|x64
+		{A4CF44D1-2A5E-4D22-9C6A-1F51EA9C96E0}.Release|x64.ActiveCfg = Release|x64
+		{A4CF44D1-2A5E-4D22-9C6A-1F51EA9C96E0}.Release|x64.Build.0 = Release|x64
+		{B2F1D31D-45BB-4A68-9D25-8D9D4C1E37D0}.Debug|x64.ActiveCfg = Debug|x64
+		{B2F1D31D-45BB-4A68-9D25-8D9D4C1E37D0}.Debug|x64.Build.0 = Debug|x64
+		{B2F1D31D-45BB-4A68-9D25-8D9D4C1E37D0}.Release|x64.ActiveCfg = Release|x64
+		{B2F1D31D-45BB-4A68-9D25-8D9D4C1E37D0}.Release|x64.Build.0 = Release|x64
+		{D56EFC13-25ED-4C54-B2BC-5E40D9F65F83}.Debug|x64.ActiveCfg = Debug|x64
+		{D56EFC13-25ED-4C54-B2BC-5E40D9F65F83}.Debug|x64.Build.0 = Debug|x64
+		{D56EFC13-25ED-4C54-B2BC-5E40D9F65F83}.Release|x64.ActiveCfg = Release|x64
+		{D56EFC13-25ED-4C54-B2BC-5E40D9F65F83}.Release|x64.Build.0 = Release|x64
+		{7E4A9C52-3B1D-4F8A-9C6E-2D5A8B1F3E90}.Debug|x64.ActiveCfg = Debug|x64
+		{7E4A9C52-3B1D-4F8A-9C6E-2D5A8B1F3E90}.Debug|x64.Build.0 = Debug|x64
+		{7E4A9C52-3B1D-4F8A-9C6E-2D5A8B1F3E90}.Release|x64.ActiveCfg = Release|x64
+		{7E4A9C52-3B1D-4F8A-9C6E-2D5A8B1F3E90}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5006A596-7726-4A3B-914A-A4F3A125D7D6}
+	EndGlobalSection
+EndGlobal

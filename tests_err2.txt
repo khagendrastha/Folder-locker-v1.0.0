@@ -1,0 +1,5 @@
+[2026-08-23 17:00:03.550] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)
+[2026-08-23 17:00:03.552] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)
+[2026-08-23 17:00:03.552] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)
+[2026-08-23 17:00:08.163] [ERROR] FileSystem_ToExtendedLengthPath: UNC paths are not yet supported: \\server\share\file.txt
+[2026-08-23 17:00:08.168] [WARN ] AesGcm_Decrypt: authentication failed (wrong key, or corrupted/tampered data)

@@ -1,0 +1,17 @@
+# Visual Studio / MSBuild artifacts
+.vs/
+build/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.ipch
+*.aps
+*.pdb
+*.ilk
+*.obj
+*.exe
+*.log
+
+# Keep folder placeholders even though contents are ignored
+!*.gitkeep
