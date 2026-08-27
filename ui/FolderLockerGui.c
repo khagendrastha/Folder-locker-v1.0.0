@@ -2,6 +2,7 @@
 #include <commdlg.h>
 #include <shlobj.h>
 #include <commctrl.h>
+#include <pathcch.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -38,6 +39,35 @@ typedef struct WorkItem {
 static HWND controls[7];
 static FolderLockerConfig guiConfig;
 static volatile LONG guiBusy = 0;
+static wchar_t lastAutoContainer[FL_MAX_EXTENDED_PATH];
+static wchar_t lastSource[FL_MAX_EXTENDED_PATH];
+
+static void AutoPopulateContainer(const wchar_t* sourcePath)
+{
+    if (sourcePath == NULL || sourcePath[0] == L'\0') return;
+    wchar_t container[FL_MAX_EXTENDED_PATH];
+    if (wcslen(sourcePath) + 5 >= FL_MAX_EXTENDED_PATH) return;
+    wcscpy_s(container, FL_MAX_EXTENDED_PATH, sourcePath);
+    PathCchRemoveFileSpec(container, FL_MAX_EXTENDED_PATH);
+    size_t dirLen = wcslen(container);
+    if (dirLen > 0 && container[dirLen - 1] != L'\\') {
+        if (dirLen + 1 >= FL_MAX_EXTENDED_PATH) return;
+        container[dirLen] = L'\\';
+        container[dirLen + 1] = L'\0';
+    }
+    const wchar_t* baseName = sourcePath + wcslen(container);
+    if (baseName[0] == L'\0') return;
+    if (wcslen(container) + wcslen(baseName) + 5 >= FL_MAX_EXTENDED_PATH) return;
+    wcscat_s(container, FL_MAX_EXTENDED_PATH, baseName);
+    wcscat_s(container, FL_MAX_EXTENDED_PATH, L".flkr");
+    wchar_t currentContainer[FL_MAX_EXTENDED_PATH];
+    GetWindowTextW(controls[1], currentContainer, FL_MAX_EXTENDED_PATH);
+    if (wcscmp(currentContainer, lastAutoContainer) == 0 || currentContainer[0] == L'\0') {
+        SetWindowTextW(controls[1], container);
+    }
+    wcscpy_s(lastAutoContainer, FL_MAX_EXTENDED_PATH, container);
+}
+
 static void SetStatus(const wchar_t* text) { SetWindowTextW(controls[6], text); }
 static void ServiceError(FolderLockerError error, void* context) { WorkItem* item = (WorkItem*)context; item->error = (int)error; }
 static const wchar_t* ErrorText(int result)
@@ -74,7 +104,7 @@ static void Browse(HWND owner, HWND edit, BOOL folder)
 {
     if (folder) {
         BROWSEINFOW info = {0}; wchar_t display[MAX_PATH]; info.hwndOwner = owner; info.pszDisplayName = display; info.lpszTitle = L"Select folder"; info.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-        LPITEMIDLIST list = SHBrowseForFolderW(&info); if (list) { wchar_t path[FL_MAX_EXTENDED_PATH]; if (SHGetPathFromIDListW(list, path)) SetWindowTextW(edit, path); CoTaskMemFree(list); }
+        LPITEMIDLIST list = SHBrowseForFolderW(&info); if (list) { wchar_t path[FL_MAX_EXTENDED_PATH]; if (SHGetPathFromIDListW(list, path)) { SetWindowTextW(edit, path); if (edit == controls[0]) AutoPopulateContainer(path); } CoTaskMemFree(list); }
     } else {
         OPENFILENAMEW dialog = {0}; wchar_t path[FL_MAX_EXTENDED_PATH] = {0}; dialog.lStructSize = sizeof(dialog); dialog.hwndOwner = owner; dialog.lpstrFile = path; dialog.nMaxFile = FL_MAX_EXTENDED_PATH; dialog.lpstrFilter = L"FolderLocker containers (*.flkr)\0*.flkr\0All files\0*.*\0"; dialog.lpstrDefExt = L"flkr"; dialog.Flags = OFN_PATHMUSTEXIST | OFN_HIDEREADONLY; if (GetSaveFileNameW(&dialog)) SetWindowTextW(edit, path);
     }
@@ -124,9 +154,19 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPA
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR commandLine, int show)
 {
     (void)previous; (void)commandLine; INITCOMMONCONTROLSEX common = {sizeof(common), ICC_STANDARD_CLASSES}; InitCommonControlsEx(&common);
-    Config_SetDefaults(&guiConfig); ConfigStatus configStatus = Config_Load(L"folderlocker.conf", &guiConfig);
+    wchar_t exeDir[FL_MAX_EXTENDED_PATH] = {0};
+    GetModuleFileNameW(NULL, exeDir, FL_MAX_EXTENDED_PATH);
+    PathCchRemoveFileSpec(exeDir, FL_MAX_EXTENDED_PATH);
+    wchar_t configPathW[FL_MAX_EXTENDED_PATH] = {0};
+    PathCchCombine(configPathW, FL_MAX_EXTENDED_PATH, exeDir, L"folderlocker.conf");
+    Config_SetDefaults(&guiConfig); ConfigStatus configStatus = Config_Load(configPathW, &guiConfig);
     if (configStatus != CONFIG_OK && configStatus != CONFIG_ERR_NOT_FOUND) { MessageBoxW(NULL, L"Invalid folderlocker.conf.", L"FolderLocker", MB_OK | MB_ICONERROR); return 1; }
-    if (!Logger_Init("folderlocker.log", guiConfig.minLogLevel)) { MessageBoxW(NULL, L"Could not open the log file.", L"FolderLocker", MB_OK | MB_ICONERROR); return 1; }
+    wchar_t logPathW[FL_MAX_EXTENDED_PATH] = {0};
+    PathCchCombine(logPathW, FL_MAX_EXTENDED_PATH, exeDir, L"folderlocker.log");
+    char logPathA[FL_MAX_EXTENDED_PATH] = {0};
+    size_t logConv = 0;
+    wcstombs_s(&logConv, logPathA, sizeof(logPathA), logPathW, _TRUNCATE);
+    if (!Logger_Init(logPathA, guiConfig.minLogLevel)) { MessageBoxW(NULL, L"Could not open the log file.", L"FolderLocker", MB_OK | MB_ICONERROR); return 1; }
     WNDCLASSW klass = {0}; klass.hInstance = instance; klass.lpfnWndProc = WindowProc; klass.lpszClassName = L"FolderLockerGui"; klass.hCursor = LoadCursor(NULL, IDC_ARROW); RegisterClassW(&klass);
     wchar_t windowTitle[128]; swprintf_s(windowTitle, 128, L"FolderLocker v%S", FL_VERSION_STRING);
     HWND window = CreateWindowExW(0, klass.lpszClassName, windowTitle, WS_OVERLAPPEDWINDOW & ~WS_MAXIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 620, 390, NULL, NULL, instance, NULL); if (!window) return 1;
