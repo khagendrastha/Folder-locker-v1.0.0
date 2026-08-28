@@ -60,7 +60,11 @@ static void LockVisitor(const FileSystemEntry* entry, void* context)
     if (c->status != CONTAINER_OK) return;
     if (entry->isDirectory) { c->status = ContainerWriter_AddDirectory(c->writer, entry->relativePath); return; }
     FILE* input = NULL;
-    if (_wfopen_s(&input, entry->fullPath, L"rb") != 0 || !input) { c->status = CONTAINER_ERR_IO; return; }
+    if (_wfopen_s(&input, entry->fullPath, L"rb") != 0 || !input) {
+        LOG_ERROR("Lock: cannot read source file (in use or access denied), aborting: %ls (errno=%d)", entry->fullPath, errno);
+        c->status = CONTAINER_ERR_IO;
+        return;
+    }
     c->status = ContainerWriter_AddFile(c->writer, entry->relativePath, input);
     fclose(input);
 }

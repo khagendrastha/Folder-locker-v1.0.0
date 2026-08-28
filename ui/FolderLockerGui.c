@@ -145,6 +145,7 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPA
         if (item->result == 0) SetStatus(L"Operation completed successfully.");
         else if (item->error == FL_ERROR_REPARSE_POINT) SetStatus(L"Lock aborted: the source folder contains a symbolic link, junction, or other reparse point. These entries are not supported.");
         else if (item->error == FL_ERROR_SECURE_DELETE_UNSUPPORTED) SetStatus(L"Delete-original refused: this copy-on-write volume (e.g. ReFS/Dev Drive) cannot honor a secure overwrite. Container kept, original untouched.");
+        else if (item->error == FL_ERROR_FILESYSTEM) SetStatus(L"Operation failed: a source file could not be read (in use by another program, or access denied). Close it and retry; check folderlocker.log for the exact path.");
         else SetStatus(ErrorText(item->result));
         free(item); return 0;
     } else if (message == WM_CLOSE && InterlockedCompareExchange(&guiBusy, 0, 0) != 0) { MessageBoxW(window, L"Wait for the current operation to finish.", L"Operation in progress", MB_OK | MB_ICONINFORMATION); return 0; }
