@@ -46,6 +46,40 @@ void RunCliValidationTests(int* outRun, int* outPassed)
     TEST_CHECK(CliValidation_ValidateUnlockPaths(output, destination) == FL_EXIT_SUCCESS, "valid container and new destination are accepted");
     CreateDirectoryW(destination, NULL);
     TEST_CHECK(CliValidation_ValidateUnlockPaths(output, destination) == FL_EXIT_DESTINATION_EXISTS, "existing restore destination is rejected");
+
+    /* Drive-root regression: a source/container directly under a volume root
+     * has a parent equal to the root itself (\\?\X:\). ParentDirectoryExists
+     * must probe that root with the trailing separator restored (\\?\X:\),
+     * exactly as CanonicalizePath() treats the slash == parent + 6 case. Use
+     * disposable root-level fixtures only; names carry the process ID so they
+     * can never collide with real user data. NOTE: Windows' default drive-root
+     * ACL (Authenticated Users Modify is inherit-only) lets a standard user
+     * create directories at the root but not files, so a real sibling .flkr
+     * cannot be materialized at the root -- the regression here is that the
+     * *parent* path (which is all validation must probe) is accepted. */
+    {
+        wchar_t root[4];
+        wcsncpy_s(root, 4, temp, 3);   /* drive root e.g. L"C:\\" derived from temp */
+        root[3] = L'\0';
+        unsigned long pid = GetCurrentProcessId();
+        wchar_t rootSrc[MAX_PATH], rootOut[MAX_PATH], rootNested[MAX_PATH], rootDst[MAX_PATH];
+        swprintf_s(rootSrc, MAX_PATH, L"%lsFLKRootSrc%lu", root, pid);
+        swprintf_s(rootOut, MAX_PATH, L"%lsFLKRootSrc%lu.flkr", root, pid);
+        swprintf_s(rootNested, MAX_PATH, L"%lsFLKRootSrc%lu\\child.flkr", root, pid);
+        swprintf_s(rootDst, MAX_PATH, L"%lsFLKRootDst%lu", root, pid);
+        DeleteFileW(rootOut); RemoveDirectoryW(rootSrc); RemoveDirectoryW(rootDst);
+        BOOL madeSrc = CreateDirectoryW(rootSrc, NULL);
+        TEST_CHECK(madeSrc, "drive-root disposable source folder is created");
+        if (madeSrc) {
+            TEST_CHECK(CliValidation_ValidateLockPaths(rootSrc, rootOut) == FL_EXIT_SUCCESS, "lock folder directly under a drive root accepts the sibling .flkr output");
+            TEST_CHECK(CliValidation_ValidateLockPaths(rootSrc, rootNested) == FL_EXIT_PATH_CONFLICT, "output inside a drive-root source is still rejected");
+        }
+        TEST_CHECK(CliValidation_ValidateUnlockPaths(output, rootDst) == FL_EXIT_SUCCESS, "unlock to a fresh destination directly under a drive root is accepted");
+        TEST_CHECK(CreateDirectoryW(rootDst, NULL) != 0, "drive-root disposable destination folder is created");
+        TEST_CHECK(CliValidation_ValidateUnlockPaths(output, rootDst) == FL_EXIT_DESTINATION_EXISTS, "existing destination at drive root is rejected");
+        RemoveDirectoryW(rootDst); RemoveDirectoryW(rootSrc);
+    }
+
     DeleteFileW(file); DeleteFileW(output); RemoveDirectoryW(source); RemoveDirectoryW(sameSource); RemoveDirectoryW(nested); RemoveDirectoryW(destination);
     *outRun = g_testsRun; *outPassed = g_testsPassed;
 }

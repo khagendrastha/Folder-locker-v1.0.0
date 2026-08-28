@@ -68,6 +68,13 @@ static bool ParentDirectoryExists(const wchar_t* path)
     wchar_t* slash = wcsrchr(parent, L'\\');
     if (!slash || slash == parent) return false;
     *slash = L'\0';
+    /* CanonicalizePath() leaves a path directly under a volume root
+     * (e.g. \\?\C:\name) unchanged (slash == parent + 6). Truncating it
+     * here yields the bare drive prefix \\?\C:, which GetFileAttributesW
+     * rejects with ERROR_INVALID_PARAMETER (87) even though the root is a
+     * valid, accessible directory. Restore the trailing separator so the
+     * volume root itself -- \\?\C:\ -- is probed. */
+    if (slash == parent + 6) wcscat_s(parent, FL_MAX_EXTENDED_PATH, L"\\");
     DWORD attrs = GetFileAttributesW(parent);
     return attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY) != 0 && (attrs & FILE_ATTRIBUTE_REPARSE_POINT) == 0;
 }
