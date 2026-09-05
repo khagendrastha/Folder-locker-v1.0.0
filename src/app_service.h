@@ -23,6 +23,12 @@ typedef enum FolderLockerError {
     FL_ERROR_NONE = 0,
     FL_ERROR_REPARSE_POINT,
     FL_ERROR_FILESYSTEM,
+    /* Module 18: the final verified unlock tree could not be published
+     * into the destination because Windows refused the rename with
+     * ERROR_ACCESS_DENIED. Fail-closed: nothing was published and the
+     * staging tree was removed. Reported so the GUI can give an
+     * actionable message. */
+    FL_ERROR_UNLOCK_ACCESS_DENIED,
     /* Module 14: a user-requested destructive operation was refused
      * because the destination volume (ReFS / Dev Drive) is
      * copy-on-write, so the promised overwrite-before-delete cannot be

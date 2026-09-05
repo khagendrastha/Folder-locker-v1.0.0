@@ -418,6 +418,7 @@ int FolderLockerService_Unlock(const wchar_t* containerPath, const wchar_t* dest
             Report(options, FL_STAGE_COMPLETE, 100);
         } else {
             LOG_ERROR("Unlock: the verified tree could not be moved into the destination (GetLastError=%lu)", GetLastError());
+            if (GetLastError() == ERROR_ACCESS_DENIED) ReportError(options, FL_ERROR_UNLOCK_ACCESS_DENIED);
             DeleteTreeSecure(staging);
             result = FL_EXIT_FILESYSTEM;
         }

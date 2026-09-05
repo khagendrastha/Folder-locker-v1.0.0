@@ -5,11 +5,13 @@ folder (including on USB flash drives) into a single authenticated,
 password-protected container file, and can restore it back to a folder
 on demand.
 
-**Status: v1.0.1.** Project skeleton, build
+**Status: v1.0.2.** Project skeleton, build
 system, logging, crypto, password, filesystem traversal, container-format
 helpers, the stateful container writer/reader pipeline, lock/unlock/change-
-password orchestration, config file, a GUI, secure-deletion hardening, and
-benchmark-driven PBKDF2 iteration policy are in place and validated by a
+password orchestration, config file, a GUI, secure-deletion hardening,
+benchmark-driven PBKDF2 iteration policy, and a real percentage-driven
+GUI progress bar with improved access-denied error reporting are in place
+and validated by a
 538-check automated suite in both Debug and Release. See
 `DeveloperNotes.md` for module history.
 
